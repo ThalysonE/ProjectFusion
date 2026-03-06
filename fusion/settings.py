@@ -13,6 +13,8 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 import os
 
+from django.conf.global_settings import EMAIL_BACKEND
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -125,6 +127,21 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 MEDIA_URL = 'media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
+#Email
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+
+"""
+email produção
+
+EMAIL_HOST = 'localhost'
+EMAIL_HOST_USER = 'thalysonelione80@gmail.com
+EMAIL_PORT =
+EMAIL_USE_TSL = True
+EMAIL_HOST_PASSWORD = 'snfs qmsn rxkg rnvq'
+DEFAULT_FROM_EMAIL = 
+
+"""
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
