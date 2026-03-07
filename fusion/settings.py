@@ -78,9 +78,8 @@ WSGI_APPLICATION = 'fusion.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-default_dburl = 'postgres://postgres:1234@localhost:5432/fusion'
 DATABASES = {
-    'default': dj_database_url.config(default=config('DATABASE_URL', default=default_dburl))
+    'default': dj_database_url.config(default=config('DATABASE_URL', default='sqlite:///' + str(BASE_DIR / 'db.sqlite3')))
 }
 
 
@@ -120,7 +119,11 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STORAGES = {
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
 MEDIA_URL = 'media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
