@@ -10,8 +10,8 @@ from .forms import ContatoForms
 
 class IndexView(FormView):
     template_name = 'index.html'
-    form_class = ContatoForms
-    sucess_url = reverse_lazy('index')
+    form_class = ContatoForms #so pra dizer qual form ele ta utilizando
+    sucess_url = reverse_lazy('index') #se tudo der certo ele redireciona para a url chamada 'index'
 
     def get_context_data(self, **kwargs):
         context = super(IndexView, self).get_context_data(**kwargs)
@@ -28,4 +28,4 @@ class IndexView(FormView):
 
     def form_invalid(self, form, *args, **kwargs):
         messages.error(self.request, 'Erro ao enviar a mensagem!')
-        return super(IndexView, self).form_invalid(form, *args, *kwargs)
+        return super(IndexView, self).form_invalid(form, *args, **kwargs)
